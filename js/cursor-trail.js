@@ -15,7 +15,11 @@
     'width:100vw',
     'height:100vh',
     'pointer-events:none',
-    'z-index:9999'
+    'z-index:9999',
+    // gooey: лёгкий blur склеивает соседние круги, высокий contrast возвращает резкие края.
+    // глаз видит чёткую форму, но соседние точки сливаются в единое пятно
+    'filter:blur(3px) contrast(14)',
+    'will-change:filter'
   ].join(';');
   document.body.appendChild(canvas);
 
@@ -52,17 +56,16 @@
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
     ctx.fillStyle = accent;
 
+    // полная непрозрачность — контраст gooey-фильтра сам отсечёт «хвост» по размеру
     for (var j = 0; j < points.length; j++) {
       var p = points[j];
       var age = (now - p.t) / LIFE;       // 0 → 1
-      var size = MAX_RADIUS * (1 - age);  // уменьшение
-      if (size <= 0.2) continue;
-      ctx.globalAlpha = 1 - age * 0.4;    // лёгкое блёкание (gooey filter сам по себе резкий)
+      var size = MAX_RADIUS * (1 - age);  // линейное уменьшение
+      if (size <= 0.3) continue;
       ctx.beginPath();
       ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.globalAlpha = 1;
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
