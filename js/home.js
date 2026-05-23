@@ -127,7 +127,7 @@ document.querySelectorAll('.accordion-trigger').forEach(function(btn) {
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.font      = FS + 'px "Geist Mono", monospace';
-      ctx.fillStyle = 'rgba(77,77,77,0.22)';
+      ctx.fillStyle = 'rgba(25,25,25,0.10)';
 
       var sz   = safeZone;
       var strW = rowStrs[0] ? rowStrs[0].length * CW : canvas.width;
@@ -227,7 +227,7 @@ document.querySelectorAll('.accordion-trigger').forEach(function(btn) {
     function tick() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.font      = FS + 'px "Geist Mono", monospace';
-      ctx.fillStyle = 'rgba(77,77,77,0.22)';
+      ctx.fillStyle = 'rgba(25,25,25,0.10)';
 
       var sz = safeZone;
       for (var ri = 0; ri < rows2d.length; ri++) {

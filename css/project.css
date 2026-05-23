@@ -11,9 +11,13 @@
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  letter-spacing: 0.05em;
-  color: #888;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
   margin-bottom: 48px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
 .back-arrow {
@@ -23,7 +27,9 @@
 
 @media (hover: hover) {
   .back-link:hover {
-    color: #4D4D4D;
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
   }
 
   .back-link:hover .back-arrow {
@@ -36,6 +42,7 @@
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.02em;
+  color: var(--text);
   margin-bottom: 24px;
 }
 
@@ -55,15 +62,16 @@
 
 .meta-label {
   font-size: 11px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #888;
+  color: var(--text-soft);
 }
 
 .meta-value {
   font-size: 14px;
-  font-weight: 300;
+  font-weight: 400;
+  color: var(--text);
 }
 
 .project-header-content {
@@ -83,39 +91,54 @@
   align-items: center;
   justify-content: center;
   padding: 14px 24px;
-  border: 1px solid #4D4D4D;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: #FFFFFF;
   font-family: inherit;
   font-size: 13px;
-  font-weight: 300;
-  letter-spacing: 0.05em;
-  color: #4D4D4D;
+  font-weight: 500;
+  letter-spacing: 0.03em;
   text-decoration: none;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 8px rgba(224, 76, 145, 0.18);
 }
 
 @media (hover: hover) {
   .project-link-btn:hover {
-    background: #4D4D4D;
-    color: #F5EBE1;
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(224, 76, 145, 0.25);
   }
 }
 
 /* ── section heading ── */
 
 .section-heading {
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0.1em;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  color: var(--accent);
   margin-bottom: 40px;
 }
 
 /* ── inline link inside paragraph ── */
 
 .inline-link {
-  color: inherit;
+  color: var(--accent);
   background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
   background-size: 100% 0.9px;
+  transition: opacity 0.2s ease;
+}
+
+.inline-link:hover {
+  opacity: 0.7;
+  color: var(--accent);
 }
 
 /* ── about brand ── */
@@ -131,7 +154,7 @@
   font-size: 15px;
   font-weight: 300;
   line-height: 1.75;
-  color: #444;
+  color: var(--text);
 }
 
 /* ── tasks ── */
@@ -143,7 +166,7 @@
 }
 
 .task-item {
-  border-top: 1px solid #7A7A7A;
+  border-top: 1px solid var(--border);
   padding: 24px 0;
   display: flex;
   gap: 24px;
@@ -156,9 +179,9 @@
 
 .task-index {
   font-size: 11px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.05em;
-  color: #888;
+  color: var(--text-soft);
   min-width: 24px;
   flex-shrink: 0;
   padding-top: 2px;
@@ -172,14 +195,15 @@
 
 .task-name {
   font-size: 16px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.5;
+  color: var(--text);
 }
 
 .task-note {
   font-size: 13px;
   font-weight: 300;
-  color: #888;
+  color: var(--text-muted);
   line-height: 1.6;
 }
 
@@ -187,7 +211,7 @@
 
 .stage {
   padding: 80px 0;
-  border-top: 1px solid #7A7A7A;
+  border-top: 1px solid var(--border);
 }
 
 .stage-header {
@@ -199,22 +223,23 @@
 
 .stage-index {
   font-size: 11px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.05em;
-  color: #888;
+  color: var(--accent);
   flex-shrink: 0;
 }
 
 .stage-title {
-  font-size: 20px;
-  font-weight: 300;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
 }
 
 .stage-desc {
   font-size: 14px;
   font-weight: 300;
   line-height: 1.75;
-  color: #555;
+  color: var(--text-muted);
   max-width: 640px;
   margin-bottom: 24px;
 }
@@ -230,7 +255,9 @@
 .screen-placeholder {
   width: 100%;
   aspect-ratio: 16 / 10;
-  background-color: #DDD5CC;
+  background-color: #F2F1EE;
+  border-radius: 12px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -279,25 +306,27 @@
 }
 
 .slider-arrow {
-  background: none;
-  border: 1px solid #7A7A7A;
-  color: #4D4D4D;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
   font-family: inherit;
   font-size: 14px;
-  font-weight: 300;
+  font-weight: 400;
   width: 36px;
   height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 @media (hover: hover) {
   .slider-arrow:hover:not(:disabled) {
-    background: #4D4D4D;
-    color: #F5EBE1;
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
   }
 }
 
@@ -310,7 +339,9 @@
 
 .review-card {
   padding: 32px;
-  border: 1px solid #7A7A7A;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -327,19 +358,19 @@
   font-size: 16px;
   font-weight: 300;
   line-height: 1.7;
-  color: #444;
+  color: var(--text);
 }
 
 .review-quote p:first-child::before {
   content: '«';
   margin-right: 4px;
-  color: #7A7A7A;
+  color: var(--accent);
 }
 
 .review-quote p:last-child::after {
   content: '»';
   margin-left: 4px;
-  color: #7A7A7A;
+  color: var(--accent);
 }
 
 .review-meta {
@@ -350,16 +381,17 @@
 
 .review-author {
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.01em;
+  color: var(--text);
 }
 
 .review-project {
   font-size: 11px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #888;
+  color: var(--accent);
 }
 
 /* ── lightbox ── */
@@ -368,7 +400,7 @@
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.88);
+  background: rgba(25, 25, 25, 0.88);
   z-index: 200;
   align-items: center;
   justify-content: center;
@@ -384,6 +416,7 @@
   object-fit: contain;
   display: block;
   cursor: crosshair;
+  border-radius: 12px;
 }
 
 .lightbox-magnifier {
@@ -391,6 +424,7 @@
   width: 300px;
   height: 190px;
   border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
   pointer-events: none;
   display: none;
   background-repeat: no-repeat;
@@ -402,43 +436,63 @@
   position: fixed;
   top: 20px;
   right: 24px;
-  background: none;
-  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
   color: #fff;
-  font-size: 28px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
   font-weight: 300;
   line-height: 1;
   cursor: pointer;
   opacity: 0.7;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, background 0.2s ease;
   font-family: inherit;
 }
 
-.lightbox-close:hover { opacity: 1; }
+.lightbox-close:hover {
+  opacity: 1;
+  background: var(--accent);
+  border-color: var(--accent);
+}
 
 .lightbox-prev,
 .lightbox-next {
   position: fixed;
   top: 50%;
   transform: translateY(-50%);
-  background: none;
-  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
   color: #fff;
-  font-size: 28px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
   font-weight: 300;
   line-height: 1;
   cursor: pointer;
   opacity: 0.7;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, background 0.2s ease;
   font-family: inherit;
-  padding: 16px;
+  padding: 0;
 }
 
 .lightbox-prev { left: 16px; }
 .lightbox-next { right: 16px; }
 
 .lightbox-prev:hover,
-.lightbox-next:hover { opacity: 1; }
+.lightbox-next:hover {
+  opacity: 1;
+  background: var(--accent);
+  border-color: var(--accent);
+}
 
 /* ── responsive ── */
 
